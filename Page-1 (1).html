@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trại Tôm Giống Ngọc Đông — Quỳnh Mai, Nghệ An</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: oklch(98% 0.005 250);
+  --surface: oklch(100% 0 0);
+  --fg: oklch(22% 0.02 240);
+  --muted: oklch(50% 0.018 240);
+  --border: oklch(90% 0.008 240);
+  --accent: oklch(58% 0.16 145);
+  --accent-light: oklch(92% 0.04 145);
+  --accent-glow: rgba(46, 160, 110, 0.15);
+  --success: oklch(58% 0.14 155);
+  --warn: oklch(70% 0.16 85);
+  --danger: oklch(55% 0.18 25);
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--fg);
+  background: var(--bg);
+  background-image:
+    radial-gradient(circle, rgba(46,160,110,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Ambient orbs ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 40% at 20% 20%, rgba(46,160,110,0.06), transparent 60%),
+    radial-gradient(ellipse 40% 35% at 80% 70%, rgba(46,140,180,0.05), transparent 60%);
+}
+
+/* ── Topnav ── */
+.topnav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.topnav .logo {
+  font-family: var(--font-display);
+  font-weight: 700; font-size: 20px; letter-spacing: -0.01em;
+  color: var(--fg); text-decoration: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.topnav .logo svg { flex-shrink: 0; }
+.topnav .logo span.accent { color: var(--accent); }
+.nav-links {
+  display: flex; gap: 6px; list-style: none; flex-wrap: wrap; justify-content: flex-end;
+}
+.nav-links a {
+  text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500;
+  padding: 8px 14px; border-radius: var(--radius); letter-spacing: 0.01em;
+  transition: all 180ms ease;
+}
+.nav-links a:hover, .nav-links a.active {
+  color: var(--fg); background: var(--accent-light);
+}
+.nav-links a.btn-nav {
+  background: var(--accent); color: #fff; font-weight: 600;
+  border-radius: var(--radius); padding: 8px 18px;
+}
+.nav-links a.btn-nav:hover { background: oklch(52% 0.15 145); color: #fff; }
+
+.menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+.menu-toggle svg { stroke: var(--fg); }
+
+/* ── Sections ── */
+.section { position: relative; z-index: 1; padding: 80px 24px; height: auto; }
+.section-alt { background: var(--surface); }
+.container { max-width: 1120px; margin: 0 auto; }
+
+/* ── Eyebrow ── */
+.eyebrow {
+  font-family: var(--font-mono); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+}
+
+/* ── Headings ── */
+h1 { font-family: var(--font-display); font-size: clamp(40px, 5.5vw, 60px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; }
+h2 { font-family: var(--font-display); font-size: clamp(28px, 3.5vw, 40px); font-weight: 700; line-height: 1.18; letter-spacing: -0.015em; }
+h3 { font-family: var(--font-display); font-size: 20px; font-weight: 650; line-height: 1.3; letter-spacing: -0.005em; }
+h4 { font-family: var(--font-display); font-size: 17px; font-weight: 600; line-height: 1.35; }
+
+.lead { font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 56ch; }
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 13px 26px; border-radius: var(--radius);
+  border: none; cursor: pointer; text-decoration: none;
+  transition: all 220ms cubic-bezier(0.16,1,0.3,1);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 4px 14px var(--accent-glow);
+}
+.btn-primary:hover {
+  background: oklch(52% 0.15 145);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.10), 0 8px 28px rgba(46,160,110,0.28);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent; color: var(--fg);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.btn-ghost {
+  background: transparent; color: var(--muted); padding: 10px 20px;
+}
+.btn-ghost:hover { color: var(--fg); background: rgba(0,0,0,0.04); }
+.btn-large { padding: 16px 34px; font-size: 16px; }
+
+/* ── Cards ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 32px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.05);
+  transition: all 250ms cubic-bezier(0.16,1,0.3,1);
+}
+.card:hover {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.08), 0 0 0 1px var(--accent-glow);
+  transform: translateY(-2px);
+}
+.card-accent {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-light);
+}
+
+/* ── Grids ── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+/* ── Hero ── */
+.hero-wrap { padding: 100px 24px 80px; position: relative; z-index: 1; }
+.hero-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.hero-text .eyebrow { margin-bottom: 20px; }
+.hero-text h1 { margin-bottom: 20px; }
+.hero-text .lead { margin-bottom: 32px; font-size: 19px; }
+.hero-cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-visual {
+  background: linear-gradient(135deg, oklch(92% 0.03 145) 0%, oklch(85% 0.04 155) 100%);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ── Stats row ── */
+.stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; text-align: center; }
+.stat-item { padding: 20px; }
+.stat-num {
+  font-family: var(--font-mono); font-size: clamp(32px, 4vw, 48px); font-weight: 600;
+  color: var(--accent); letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+.stat-label { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+/* ── Feature marks ── */
+.feature-mark {
+  width: 44px; height: 44px; border-radius: 8px;
+  background: var(--accent-light); color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 16px; flex-shrink: 0;
+}
+.feature-mark svg { width: 22px; height: 22px; stroke-width: 1.8; }
+
+/* ── Process steps ── */
+.process-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; position: relative; }
+.process-step { text-align: center; padding: 28px 18px; position: relative; z-index: 1; }
+.process-num {
+  font-family: var(--font-mono); font-size: 48px; font-weight: 600;
+  color: var(--accent-light); letter-spacing: -0.03em; line-height: 1;
+  margin-bottom: 8px; transition: color 200ms ease;
+}
+.process-step:hover .process-num { color: var(--accent); }
+.process-step h4 { margin-bottom: 8px; }
+.process-step p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.process-connector {
+  position: absolute; top: 50px; left: 0; right: 0; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--border) 0, var(--border) 6px, transparent 6px, transparent 12px);
+  z-index: 0; pointer-events: none;
+}
+
+/* ── Testimonials ── */
+.testimonial-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.testimonial-card .quote { font-size: 15px; line-height: 1.6; font-style: italic; color: var(--fg); margin-bottom: 16px; }
+.testimonial-card .author { font-weight: 600; font-size: 14px; }
+.testimonial-card .meta { font-size: 13px; color: var(--muted); }
+
+/* ── Blog card ── */
+.blog-card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  transition: all 250ms cubic-bezier(0.16,1,0.3,1);
+}
+.blog-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.10);
+  transform: translateY(-3px);
+}
+.blog-card img { width: 100%; height: 180px; object-fit: cover; }
+.blog-card-body { padding: 20px; }
+.blog-card-body .tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.blog-card-body h4 { margin-bottom: 6px; }
+.blog-card-body p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* ── Cert badges ── */
+.cert-strip {
+  display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; align-items: center;
+}
+.cert-badge {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 16px 24px; text-align: center;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--fg);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  display: flex; align-items: center; gap: 10px;
+}
+.cert-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* ── Contact form ── */
+.contact-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.contact-form .full { grid-column: 1 / -1; }
+.field {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.field label { font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--muted); }
+.field input, .field textarea {
+  font-family: var(--font-body); font-size: 15px; padding: 12px 16px;
+  border: 1.5px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); color: var(--fg);
+  transition: border-color 180ms ease;
+}
+.field input:focus, .field textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.field textarea { resize: vertical; min-height: 100px; }
+
+/* ── Footer ── */
+.pagefoot {
+  background: oklch(20% 0.02 240); color: oklch(75% 0.01 240);
+  padding: 60px 24px 32px; position: relative; z-index: 1;
+}
+.pagefoot a { color: oklch(80% 0.02 145); text-decoration: none; }
+.pagefoot a:hover { color: var(--accent); }
+.pagefoot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; max-width: 1120px; margin: 0 auto; }
+.pagefoot h4 { color: #fff; margin-bottom: 14px; font-size: 15px; }
+.pagefoot ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.pagefoot ul li { font-size: 14px; }
+.pagefoot-bottom {
+  max-width: 1120px; margin: 40px auto 0;
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.10);
+  font-size: 13px; color: oklch(55% 0.01 240);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+}
+
+/* ── Product comparison table ── */
+.ds-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.ds-table th {
+  text-align: left; padding: 14px 16px; font-weight: 600;
+  border-bottom: 2px solid var(--fg); font-size: 13px;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+}
+.ds-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.ds-table tbody tr:hover { background: var(--accent-light); }
+.ds-table .num-col { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: center; }
+
+/* ── Animations ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-up { animation: fade-up 0.65s cubic-bezier(0.16,1,0.3,1) both; }
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.16s; }
+.delay-3 { animation-delay: 0.24s; }
+.delay-4 { animation-delay: 0.32s; }
+
+/* ── Responsive ── */
+@media (max-width: 920px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: rgba(255,255,255,0.97); backdrop-filter: blur(14px); padding: 16px 24px; border-bottom: 1px solid var(--border); gap: 4px; }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: block; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-visual { aspect-ratio: 16/9; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .stat-row { grid-template-columns: 1fr 1fr; }
+  .process-row { grid-template-columns: 1fr 1fr; }
+  .process-connector { display: none; }
+  .contact-form { grid-template-columns: 1fr; }
+  .pagefoot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 540px) {
+  .section { padding: 48px 16px; }
+  .hero-wrap { padding: 60px 16px 48px; }
+  .stat-row { grid-template-columns: 1fr; }
+  .process-row { grid-template-columns: 1fr; }
+  .hero-cta-group { flex-direction: column; }
+  .btn { width: 100%; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<header class="topnav" id="topnav">
+  <a href="#home" class="logo">
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="17" r="15" stroke="var(--accent)" stroke-width="2.8"/>
+      <path d="M10 19c2-3 4-5 7-5s5 2 7 5" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M8 23c3-4 5.5-6 9-6s6 2 9 6" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="17" cy="11" r="2" fill="var(--accent)"/>
+    </svg>
+    Ngọc Đông <span class="accent">.</span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke-width="2.2" stroke-linecap="round">
+      <path d="M4 7h18M4 13h18M4 19h18"/>
+    </svg>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="active">Trang chủ</a></li>
+    <li><a href="#about">Về chúng tôi</a></li>
+    <li><a href="#products">Sản phẩm</a></li>
+    <li><a href="#process">Quy trình</a></li>
+    <li><a href="#blog">Kiến thức</a></li>
+    <li><a href="#contact" class="btn-nav">Liên hệ</a></li>
+  </ul>
+</header>
+
+<main>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero-wrap" id="home" data-od-id="hero">
+  <div class="hero-inner">
+    <div class="hero-text anim-up">
+      <p class="eyebrow">Trại Tôm Giống Ngọc Đông · Quỳnh Mai, Nghệ An</p>
+      <h1>Tôm giống chất lượng cao — tỷ lệ sống vượt trội cho từng vụ nuôi</h1>
+      <p class="lead">Cung cấp tôm sú và tôm thẻ chân trắng giống khỏe mạnh, sạch bệnh, giao tận ao cho bà con nông dân miền Bắc. Hơn 15 năm kinh nghiệm trong ngành sản xuất tôm giống.</p>
+      <div class="hero-cta-group">
+        <a href="#contact" class="btn btn-primary btn-large">Gọi ngay — 0988 220 677</a>
+        <a href="#products" class="btn btn-outline btn-large">Xem sản phẩm</a>
+      </div>
+    </div>
+    <div class="hero-visual anim-up delay-1">
+      <img src="https://picsum.photos/seed/shrimp-farm-pond/800/600" alt="Trại tôm giống Ngọc Đông" loading="eager">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<section class="section section-alt" data-od-id="stats">
+  <div class="container">
+    <p class="eyebrow" style="text-align:center;">Con số tin cậy</p>
+    <div class="stat-row anim-up">
+      <div class="stat-item">
+        <div class="stat-num">15<span style="font-size:24px;">+</span></div>
+        <p class="stat-label">Năm kinh nghiệm sản xuất tôm giống</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500<span style="font-size:24px;">+</span></div>
+        <p class="stat-label">Hộ nông dân tin tưởng mỗi năm</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">85<span style="font-size:20px;">%</span></div>
+        <p class="stat-label">Tỷ lệ sống trung bình sau thả</p>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">6</div>
+        <p class="stat-label">Tỉnh phục vụ tại miền Bắc</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT US ═══════════ -->
+<section class="section" id="about" data-od-id="about">
+  <div class="container">
+    <div class="grid-2" style="align-items:center; gap:56px;">
+      <div class="anim-up">
+        <p class="eyebrow">Về chúng tôi</p>
+        <h2>Trại Tôm Giống Ngọc Đông — chất lượng từ tâm huyết</h2>
+        <p class="lead" style="margin-top:20px;">Tọa lạc tại vùng ven biển Quỳnh Mai, Nghệ An — nơi có điều kiện tự nhiên lý tưởng cho sản xuất tôm giống — trại tôm Ngọc Đông đã đồng hành cùng bà con nông dân miền Bắc hơn 15 năm qua.</p>
+        <p style="margin-top:16px;color:var(--muted);line-height:1.6;">Chúng tôi chuyên sản xuất và cung cấp tôm sú giống (<em>Penaeus monodon</em>) và tôm thẻ chân trắng giống (<em>Litopenaeus vannamei</em>) chất lượng cao. Với quy trình kiểm soát chặt chẽ từ khâu chọn tôm bố mẹ đến ương nuôi và kiểm dịch, mỗi con giống rời trại đều đảm bảo khỏe mạnh, sạch bệnh, sẵn sàng cho môi trường ao nuôi thực tế.</p>
+        <p style="margin-top:12px;color:var(--muted);line-height:1.6;"><strong>Cam kết:</strong> giao hàng đúng hẹn, hỗ trợ kỹ thuật tận ao, đồng hành cùng bà con trong suốt vụ nuôi.</p>
+      </div>
+      <div class="anim-up delay-1">
+        <img src="https://picsum.photos/seed/shrimp-hatchery-workers/800/600" alt="Nhân viên trại tôm Ngọc Đông" style="width:100%;border-radius:10px;box-shadow:0 4px 24px rgba(0,0,0,0.10);" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRODUCTS ═══════════ -->
+<section class="section section-alt" id="products" data-od-id="products">
+  <div class="container">
+    <div style="text-align:center;max-width:56ch;margin:0 auto 48px;" class="anim-up">
+      <p class="eyebrow">Sản phẩm</p>
+      <h2>Hai dòng tôm giống chủ lực</h2>
+      <p class="lead" style="margin-top:12px;">Chọn lọc kỹ từ nguồn bố mẹ chất lượng cao, phù hợp với điều kiện ao nuôi miền Bắc.</p>
+    </div>
+    <table class="ds-table anim-up delay-1">
+      <thead>
+        <tr>
+          <th>Đặc điểm</th>
+          <th class="num-col">Tôm Sú <span style="font-weight:400;text-transform:none;">(Penaeus monodon)</span></th>
+          <th class="num-col">Tôm Thẻ <span style="font-weight:400;text-transform:none;">(L. vannamei)</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Kích cỡ giống</td>
+          <td class="num-col">PL12–PL15</td>
+          <td class="num-col">PL10–PL12</td>
+        </tr>
+        <tr>
+          <td>Thời gian nuôi</td>
+          <td class="num-col">120–150 ngày</td>
+          <td class="num-col">90–110 ngày</td>
+        </tr>
+        <tr>
+          <td>Mật độ thả</td>
+          <td class="num-col">15–25 con/m²</td>
+          <td class="num-col">60–100 con/m²</td>
+        </tr>
+        <tr>
+          <td>Kích cỡ thu hoạch</td>
+          <td class="num-col">25–40 con/kg</td>
+          <td class="num-col">60–80 con/kg</td>
+        </tr>
+        <tr>
+          <td>Độ mặn phù hợp</td>
+          <td class="num-col">10–25‰</td>
+          <td class="num-col">5–30‰</td>
+        </tr>
+        <tr>
+          <td>Kiểm dịch</td>
+          <td class="num-col">WSSV · IHHNV · MBV</td>
+          <td class="num-col">WSSV · TSV · IHHNV</td>
+        </tr>
+        <tr>
+          <td>Giá tham khảo</td>
+          <td class="num-col">Liên hệ</td>
+          <td class="num-col">Liên hệ</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="display:flex;gap:16px;justify-content:center;margin-top:36px;flex-wrap:wrap;" class="anim-up delay-2">
+      <a href="#contact" class="btn btn-primary">Đặt hàng tôm sú</a>
+      <a href="#contact" class="btn btn-outline">Đặt hàng tôm thẻ</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRODUCTION PROCESS ═══════════ -->
+<section class="section" id="process" data-od-id="process">
+  <div class="container">
+    <div style="text-align:center;max-width:56ch;margin:0 auto 56px;" class="anim-up">
+      <p class="eyebrow">Quy trình sản xuất</p>
+      <h2>Từ con giống bố mẹ đến tay bà con</h2>
+      <p class="lead" style="margin-top:12px;">Mỗi bước đều được kiểm soát nghiêm ngặt để đảm bảo chất lượng con giống tốt nhất.</p>
+    </div>
+    <div style="position:relative;">
+      <div class="process-connector"></div>
+      <div class="process-row anim-up delay-1">
+        <div class="process-step">
+          <div class="process-num">01</div>
+          <h4>Chọn tôm bố mẹ</h4>
+          <p>Tôm bố mẹ được chọn lọc từ nguồn uy tín, kiểm dịch đầy đủ, đảm bảo sạch mầm bệnh và di truyền tốt.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">02</div>
+          <h4>Sinh sản &amp; ương ấu trùng</h4>
+          <p>Quy trình sinh sản trong môi trường kiểm soát, ương ấu trùng từ Nauplius đến Post-larvae trong bể sạch.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">03</div>
+          <h4>Kiểm soát dịch bệnh</h4>
+          <p>Xét nghiệm PCR định kỳ cho từng lô giống. Tuyệt đối không xuất bán lô có dấu hiệu nhiễm bệnh.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">04</div>
+          <h4>Kiểm tra &amp; đóng gói</h4>
+          <p>Kiểm tra chất lượng lần cuối, đóng gói trong bao oxy chuyên dụng, vận chuyển tận ao cho khách hàng.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CERTIFICATIONS ═══════════ -->
+<section class="section section-alt" data-od-id="certifications">
+  <div class="container" style="text-align:center;">
+    <p class="eyebrow">Chứng nhận &amp; cam kết</p>
+    <h2 style="margin-bottom:32px;">Chất lượng được kiểm định</h2>
+    <div class="cert-strip anim-up">
+      <div class="cert-badge"><span class="dot"></span> Kiểm dịch thú y đầy đủ</div>
+      <div class="cert-badge"><span class="dot"></span> Xét nghiệm PCR từng lô</div>
+      <div class="cert-badge"><span class="dot"></span> Sạch WSSV · IHHNV · TSV</div>
+      <div class="cert-badge"><span class="dot"></span> Cam kết đền bù nếu lỗi giống</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ORDERING PROCESS ═══════════ -->
+<section class="section" data-od-id="ordering">
+  <div class="container">
+    <div style="text-align:center;max-width:56ch;margin:0 auto 56px;" class="anim-up">
+      <p class="eyebrow">Quy trình đặt hàng</p>
+      <h2>Đặt tôm giống dễ dàng — 3 bước</h2>
+    </div>
+    <div class="grid-3 anim-up delay-1">
+      <div class="card" style="text-align:center;">
+        <div class="feature-mark" style="margin:0 auto 16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2s10 4.477 10 10z"/><path d="M15 9.5l-4.5 4.5L8 11.5"/></svg>
+        </div>
+        <h4>1. Liên hệ</h4>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px;">Gọi điện hoặc nhắn Zalo: <strong>0988 220 677</strong>. Trao đổi nhu cầu, số lượng, thời gian thả giống.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="feature-mark" style="margin:0 auto 16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h6M8 17h4"/></svg>
+        </div>
+        <h4>2. Xác nhận</h4>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px;">Chốt đơn hàng — loại tôm, số lượng, ngày giao. Chúng tôi chuẩn bị giống và kiểm tra chất lượng lần cuối.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div class="feature-mark" style="margin:0 auto 16px;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="4" width="16" height="14" rx="2"/><path d="M7 8h4M7 12h2"/><path d="M20 8l4 4-4 4"/></svg>
+        </div>
+        <h4>3. Giao tận ao</h4>
+        <p style="font-size:14px;color:var(--muted);margin-top:8px;">Vận chuyển bằng xe chuyên dụng, bao oxy đảm bảo. Giao đúng hẹn, hỗ trợ thả giống tại ao.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section class="section section-alt" data-od-id="testimonials">
+  <div class="container">
+    <div style="text-align:center;max-width:56ch;margin:0 auto 48px;" class="anim-up">
+      <p class="eyebrow">Khách hàng nói gì</p>
+      <h2>Niềm tin từ bà con nông dân</h2>
+    </div>
+    <div class="grid-3 anim-up delay-1">
+      <div class="testimonial-card">
+        <p class="quote">"Tôm giống bên Ngọc Đông khỏe, tỷ lệ sống cao hơn hẳn chỗ tôi mua trước. Vụ vừa rồi thu hoạch được gần 4 tấn — cao nhất từ trước đến giờ."</p>
+        <p class="author">Anh Nguyễn Văn Hùng</p>
+        <p class="meta">Nông dân nuôi tôm · Ninh Bình</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">"Giao hàng đúng hẹn, hỗ trợ thả tận ao. Có lần tôm tôi gặp vấn đề, anh em bên trại xuống tận nơi kiểm tra nước giúp. Rất nhiệt tình."</p>
+        <p class="author">Chị Trần Thị Lan</p>
+        <p class="meta">Chủ đầm · Thanh Hóa</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">"Tôi đi mấy trại rồi, thấy bên này làm ăn bài bản nhất. Có kiểm dịch đàng hoàng, không giấu bệnh. Yên tâm mà thả."</p>
+        <p class="author">Anh Lê Văn Thành</p>
+        <p class="meta">Nông dân · Nam Định</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BLOG / KNOWLEDGE ═══════════ -->
+<section class="section" id="blog" data-od-id="blog">
+  <div class="container">
+    <div style="text-align:center;max-width:56ch;margin:0 auto 48px;" class="anim-up">
+      <p class="eyebrow">Kiến thức nuôi tôm</p>
+      <h2>Chia sẻ kinh nghiệm từ chuyên gia</h2>
+      <p class="lead" style="margin-top:12px;">Những bài viết hữu ích giúp bà con nuôi tôm hiệu quả và bền vững hơn.</p>
+    </div>
+    <div class="grid-3 anim-up delay-1">
+      <div class="blog-card">
+        <img src="https://picsum.photos/seed/shrimp-larvae-inspection/800/400" alt="Cách chọn tôm giống" loading="lazy">
+        <div class="blog-card-body">
+          <p class="tag">Chọn giống</p>
+          <h4>5 tiêu chí chọn tôm giống tốt trước khi thả</h4>
+          <p>Hướng dẫn bà con cách nhận biết tôm giống khỏe mạnh: quan sát màu sắc, kích thước đồng đều, phản xạ bơi, và kiểm tra PCR.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://picsum.photos/seed/shrimp-pond-management/800/400" alt="Quản lý ao nuôi" loading="lazy">
+        <div class="blog-card-body">
+          <p class="tag">Kỹ thuật</p>
+          <h4>Chuẩn bị ao nuôi đúng cách trước khi thả giống</h4>
+          <p>Các bước xử lý nước, diệt tạp, gây màu nước và kiểm tra các chỉ số môi trường trước khi thả tôm giống.</p>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://picsum.photos/seed/shrimp-disease-prevention/800/400" alt="Phòng bệnh cho tôm" loading="lazy">
+        <div class="blog-card-body">
+          <p class="tag">Phòng bệnh</p>
+          <h4>Những bệnh thường gặp ở tôm và cách phòng tránh</h4>
+          <p>Tổng quan về đốm trắng, hoại tử gan tụy, phân trắng — dấu hiệu nhận biết sớm và biện pháp phòng ngừa hiệu quả.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section class="section section-alt" id="contact" data-od-id="contact">
+  <div class="container">
+    <div class="grid-2" style="gap:48px;align-items:start;">
+      <div class="anim-up">
+        <p class="eyebrow">Liên hệ</p>
+        <h2>Hãy gọi cho chúng tôi</h2>
+        <p class="lead" style="margin-top:16px;">Quý bà con cần tư vấn hoặc đặt tôm giống, vui lòng liên hệ trực tiếp. Chúng tôi luôn sẵn sàng hỗ trợ.</p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:16px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="feature-mark" style="margin-bottom:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <div><strong style="font-size:18px;font-family:var(--font-mono);">0988 220 677</strong><p style="font-size:13px;color:var(--muted);">Gọi trực tiếp hoặc Zalo</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="feature-mark" style="margin-bottom:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div><strong>Quỳnh Mai, Nghệ An</strong><p style="font-size:13px;color:var(--muted);">Ven biển Bắc Trung Bộ</p></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="feature-mark" style="margin-bottom:0;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8l6 4 6-4"/></svg></div>
+            <div><strong>ngocdong@hatchery.vn</strong><p style="font-size:13px;color:var(--muted);">Email tư vấn & đặt hàng</p></div>
+          </div>
+        </div>
+        <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="tel:0988220677" class="btn btn-primary">📞 Gọi ngay</a>
+          <a href="https://zalo.me/0988220677" class="btn btn-outline" target="_blank" rel="noopener">💬 Nhắn Zalo</a>
+        </div>
+      </div>
+      <form class="contact-form anim-up delay-1" onsubmit="event.preventDefault();alert('Cảm ơn quý khách! Chúng tôi sẽ liên hệ lại trong thời gian sớm nhất.');">
+        <div class="field">
+          <label for="name">Họ và tên</label>
+          <input id="name" type="text" placeholder="Nguyễn Văn A" required>
+        </div>
+        <div class="field">
+          <label for="phone">Số điện thoại</label>
+          <input id="phone" type="tel" placeholder="09xx xxx xxx" required>
+        </div>
+        <div class="field">
+          <label for="location">Địa chỉ ao nuôi</label>
+          <input id="location" type="text" placeholder="Tỉnh / huyện / xã">
+        </div>
+        <div class="field">
+          <label for="product">Loại tôm giống</label>
+          <select id="product" style="font-family:var(--font-body);font-size:15px;padding:12px 16px;border:1.5px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--fg);">
+            <option value="">— Chọn loại —</option>
+            <option value="tom-su">Tôm sú (Penaeus monodon)</option>
+            <option value="tom-the">Tôm thẻ chân trắng (L. vannamei)</option>
+            <option value="both">Cả hai</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="message">Ghi chú thêm</label>
+          <textarea id="message" placeholder="Số lượng, ngày dự kiến thả, yêu cầu đặc biệt..."></textarea>
+        </div>
+        <div class="full" style="margin-top:4px;">
+          <button type="submit" class="btn btn-primary btn-large" style="width:100%;">Gửi yêu cầu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="pagefoot">
+  <div class="pagefoot-grid">
+    <div>
+      <h4>Trại Tôm Giống Ngọc Đông</h4>
+      <p style="font-size:14px;line-height:1.6;margin-bottom:12px;">Cung cấp tôm sú và tôm thẻ chân trắng giống chất lượng cao cho bà con nông dân miền Bắc. Hơn 15 năm kinh nghiệm — uy tín — tận tâm.</p>
+      <p style="font-size:13px;color:oklch(60% 0.01 240);">© 2026 Ngọc Đông Shrimp Hatchery. Tất cả quyền được bảo lưu.</p>
+    </div>
+    <div>
+      <h4>Liên kết nhanh</h4>
+      <ul>
+        <li><a href="#home">Trang chủ</a></li>
+        <li><a href="#about">Về chúng tôi</a></li>
+        <li><a href="#products">Sản phẩm</a></li>
+        <li><a href="#process">Quy trình</a></li>
+        <li><a href="#blog">Kiến thức</a></li>
+        <li><a href="#contact">Liên hệ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Sản phẩm</h4>
+      <ul>
+        <li><a href="#products">Tôm sú giống</a></li>
+        <li><a href="#products">Tôm thẻ chân trắng</a></li>
+        <li><a href="#contact">Đặt hàng</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Thông tin liên hệ</h4>
+      <ul>
+        <li>📍 Quỳnh Mai, Nghệ An</li>
+        <li>📞 <a href="tel:0988220677">0988 220 677</a></li>
+        <li>📧 <a href="mailto:ngocdong@hatchery.vn">ngocdong@hatchery.vn</a></li>
+        <li>💬 <a href="https://zalo.me/0988220677" target="_blank" rel="noopener">Zalo: 0988 220 677</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="pagefoot-bottom">
+    <span>Thiết kế bởi Ngọc Đông · Hình ảnh minh họa</span>
+    <span>Giao hàng: Thanh Hóa · Ninh Bình · Nam Định · Hà Tĩnh · Nghệ An · Hà Nội</span>
+  </div>
+</footer>
+
+<script>
+// Mobile menu toggle
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id], .hero-wrap[id]');
+const navAs = document.querySelectorAll('.nav-links a[href^="#"]');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    const top = s.offsetTop - 100;
+    if (window.scrollY >= top) current = s.getAttribute('id');
+  });
+  navAs.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Staggered reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('anim-up');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.anim-up, .hero-text, .hero-visual').forEach(el => {
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
